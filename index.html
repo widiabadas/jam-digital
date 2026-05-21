@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>jam digital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:"Poppins",sans-serif;
+    position:relative;
+    background:url("bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* background:
+    radial-gradient(circle at top left,#B65A7C 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#E2A6BA 0%,transparent 30%),
+    linear-gradient(
+        135deg,
+        #3A071F 0%,
+        #6F1F3B 35%,
+        #B65A7C 65%,
+        #E2A6BA 100%
+    ); */
+}
+
+/* blur glow */
+body::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,0.12);
+    border-radius:50%;
+    filter:blur(120px);
+
+    top:-100px;
+    left:-100px;
+
+    animation:float 8s ease-in-out infinite;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    filter:blur(100px);
+
+    bottom:-100px;
+    right:-100px;
+
+    animation:float2 10s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes float2{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* card */
+.clock-container{
+
+    width:90%;
+    max-width:850px;
+
+    padding:45px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.2);
+
+    text-align:center;
+
+    position:relative;
+    z-index:5;
+}
+
+/* greeting */
+.greeting{
+    color:white;
+    font-size:18px;
+    font-weight:500;
+    margin-bottom:10px;
+    opacity:0.9;
+}
+
+/* title */
+.title{
+    font-size:50px;
+    font-weight:700;
+    color:white;
+    letter-spacing:2px;
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 20px rgba(255,255,255,0.15);
+}
+
+/* date */
+.date{
+    color:#ffe4ef;
+    font-size:17px;
+    margin-bottom:35px;
+    font-weight:400;
+}
+
+/* clock */
+.clock{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+/* box */
+.time-box{
+    width:150px;
+    height:170px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.3s;
+}
+
+.time-box:hover{
+    transform:translateY(-5px) scale(1.03);
+
+    background:rgba(255,255,255,0.15);
+}
+
+/* glow */
+.time-box::before{
+    content:"";
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+
+    top:0;
+    left:0;
+}
+
+/* time number */
+.time{
+    font-size:55px;
+    font-weight:700;
+    color:white;
+
+    text-shadow:
+    0 0 20px rgba(255,255,255,0.2);
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.8;
+    }
+
+    100%{
+        opacity:1;
+    }
+
+}
+
+/* label */
+.label{
+    color:#ffe4ef;
+    font-size:15px;
+    letter-spacing:2px;
+    margin-top:8px;
+}
+
+/* quote */
+.quote{
+    margin-top:35px;
+
+    color:white;
+
+    opacity:0.8;
+
+    font-size:15px;
+    font-weight:300;
+
+    font-style:italic;
+}
+
+/* signature */
+.signature{
+    margin-top:20px;
+
+    color:#ffdbe9;
+
+    font-size:13px;
+
+    opacity:0.7;
+}
+
+/* responsive */
+@media(max-width:700px){
+
+    .clock{
+        gap:12px;
+    }
+
+    .time-box{
+        width:120px;
+        height:145px;
+    }
+
+    .time{
+        font-size:42px;
+    }
+
+    .title{
+        font-size:38px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="clock-container">
+
+    <div class="greeting" id="greeting">
+        Good Evening, Widia 🌙
+    </div>
+
+    <div class="title">
+        Rose Time
+    </div>
+
+    <div class="date" id="date">
+        Thursday, 21 May 2026
+    </div>
+
+    <div class="clock">
+
+        <div class="time-box">
+            <div class="time" id="hours">00</div>
+            <div class="label">HOURS</div>
+        </div>
+
+        <div class="time-box">
+            <div class="time" id="minutes">00</div>
+            <div class="label">MINUTES</div>
+        </div>
+
+        <div class="time-box">
+            <div class="time" id="seconds">00</div>
+            <div class="label">SECONDS</div>
+        </div>
+
+        <div class="time-box">
+            <div class="time" id="ampm">AM</div>
+            <div class="label">TIME</div>
+        </div>
+
+    </div>
+
+    <div class="quote">
+        "Time is the most valuable thing
+    </div>
+
+    <div class="signature">
+        Rose Time — by Widia
+    </div>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    let ampm = hours >= 12 ? "PM" : "AM";
+
+    let greeting = "";
+
+    if(hours < 12){
+        greeting = "Good Morning, Widia ☀";
+    }
+
+    else if(hours < 18){
+        greeting = "Good Afternoon, Widia 🌤";
+    }
+
+    else{
+        greeting = "Good Evening, Widia 🌙";
+    }
+
+    document.getElementById("greeting").innerText = greeting;
+
+    hours = hours % 12;
+
+    hours = hours ? hours : 12;
+
+    hours = String(hours).padStart(2,"0");
+    minutes = String(minutes).padStart(2,"0");
+    seconds = String(seconds).padStart(2,"0");
+
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+    document.getElementById("ampm").innerText = ampm;
+
+    const options = {
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+    };
+
+    document.getElementById("date").innerText =
+    now.toLocaleDateString("id-ID",options);
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+</body>
+</html>
